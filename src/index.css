@@ -1,0 +1,443 @@
+/* Variables, reset y tipografía */
+:root {
+    --primary-color: #007bff; /* Azul para modernidad */
+    --secondary-color: #28a745; /* Verde para éxito */
+    --bg-light: #f8f9fa;
+    --bg-dark: #343a40;
+    --text-dark: #212529;
+    --text-light: #fff;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.5s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ------------------------------------- */
+/* Encabezado y navegación (header) */
+/* ------------------------------------- */
+header {
+    background-color: var(--bg-dark);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+nav {
+    display: flex;
+    align-items: center; 
+    justify-content: center; /* Se mantiene centrado */
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* === Se eliminan los estilos de .nav-logo === */
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: var(--text-light);
+    transform: translateY(-2px); 
+}
+
+.nav-link.active {
+    color: var(--text-light);
+    background-color: var(--primary-color);
+}
+
+/* ------------------------------------- */
+/* Transición SPA y secciones */
+/* ------------------------------------- */
+main {
+    position: relative;
+    overflow: hidden; 
+    min-height: calc(100vh - 120px);
+}
+
+.page-section {
+    width: 100%;
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity var(--transition-speed) ease-in-out, transform var(--transition-speed) ease-in-out;
+}
+
+.page-section.active {
+    opacity: 1;
+    transform: translateX(0);
+    animation: fadeIn var(--transition-speed) forwards;
+    position: relative; 
+}
+
+.page-section:not(.active) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none; 
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------- */
+/* Componentes generales */
+/* ------------------------------------- */
+.btn-primary, .btn-secondary {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: var(--text-light);
+}
+
+/* ------------------------------------- */
+/* Sección inicio */
+/* ------------------------------------- */
+.page-section#inicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.card-inicio {
+    background-color: var(--text-light);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    max-width: 450px;
+    animation: popIn 0.7s ease-out;
+}
+
+/* Estilo para el logo en la tarjeta de inicio (se mantiene) */
+.university-logo {
+    width: 120px; 
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    padding: 5px;
+    border: 2px solid var(--primary-color); 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------------- */
+/* Sección Stacks */
+/* ------------------------------------- */
+.stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.stack-item {
+    background-color: var(--text-light);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+    border-bottom: 4px solid var(--primary-color);
+}
+
+.stack-item:hover {
+    transform: translateY(-5px);
+    border-bottom-color: var(--secondary-color);
+}
+
+.back-link {
+    margin-top: 50px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ------------------------------------- */
+/* Sección: consumo de API */
+/* ------------------------------------- */
+.controls-api {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#search-input {
+    padding: 10px 20px;
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid #ccc;
+    border-radius: 30px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--text-light);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 420px;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product-card p {
+    font-size: 1.6rem;
+    color: var(--secondary-color);
+    font-weight: 800;
+    margin-top: auto;
+}
+
+/* Paginación */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.pagination button {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.pagination button.active {
+    background-color: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* ------------------------------------- */
+/* Pie de página y responsividad */
+/* ------------------------------------- */
+footer {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.8rem;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        padding: 0 10px;
+        gap: 10px; 
+    }
+    /* === Se elimina el estilo .nav-logo de la media query === */
+    .nav-link {
+        flex: 1 1 auto;
+        text-align: center;
+        margin: 5px 0;
+    }
+    .page-section {
+        padding: 30px 10px;
+    }
+}
+
+/* ------------------------------------- */
+/* ESTILOS DEL MODAL (VENTANA EMERGENTE) */
+/* ------------------------------------- */
+.modal-overlay {
+    position: fixed; /* CLAVE: Fija el modal sobre el viewport */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Fondo semi-transparente y oscuro */
+    background: rgba(0, 0, 0, 0.85); 
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    z-index: 2000; /* CLAVE: Asegura que esté por encima de todo */
+    animation: fadeInModal 0.3s ease-out;
+    padding: 20px;
+    overflow-y: auto; 
+}
+
+.modal-content {
+    background: var(--text-light);
+    background: linear-gradient(145deg, #ffffff, #f0f0f0); 
+    padding: 30px;
+    border-radius: 15px; 
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 0 5px rgba(0, 0, 0, 0.05);
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; 
+    text-align: center;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5rem; 
+    cursor: pointer;
+    color: var(--bg-dark);
+    transition: transform 0.3s ease, color 0.3s ease;
+    padding: 5px;
+    line-height: 1;
+}
+
+.modal-close-btn:hover {
+    color: var(--primary-color);
+    transform: rotate(90deg) scale(1.1);
+}
+
+.modal-title {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.modal-image {
+    max-width: 100%;
+    height: 200px; 
+    object-fit: contain;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.modal-details {
+    padding-left: 0;
+    width: 100%;
+}
+
+.modal-details h3 {
+    color: var(--bg-dark);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.modal-details p {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    text-align: justify;
+}
+
+.modal-price {
+    font-size: 2rem !important;
+    font-weight: 800;
+    color: var(--secondary-color) !important;
+    margin-top: 20px;
+    padding: 5px 15px;
+    background-color: #e9f7ee; 
+    border-radius: 5px;
+    display: inline-block;
+}
+
+
+/* Animaciones */
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+/* Adaptación Responsiva del Modal */
+@media (min-width: 768px) {
+    .modal-body {
+        flex-direction: row;
+        text-align: left;
+    }
+    .modal-image {
+        flex-shrink: 0;
+        margin-right: 20px;
+    }
+    .modal-details {
+        flex-grow: 1;
+    }
+}
